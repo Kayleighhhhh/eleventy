@@ -1,0 +1,33 @@
+---
+layout: layouts/compare.html
+permalink: /compare-grading/
+title: Compare grading
+intro: Compare grades from different assessors side by side
+---
+<h1>{{ title }}</h1>
+<p>{{ intro }}</p>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Questions</th>
+        {% for assessor in grading.assessors %}
+        <th scope="col">{{ assessor }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for question in grading.questions %}
+      <tr>
+        <th scope="row">{{ question.number }}.</th>
+        {% for answer in question.answers %}
+        <td>
+          <span class="badge {{ 'yes' if answer else 'no' }}">{{ 'Yes' if answer else 'No' }}</span>
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
