@@ -196,7 +196,7 @@ tbody::before {
 }
 
 tbody tr { height: 7rem; }
-tbody tr:nth-child(even) { background: var(--grey-700); }
+tbody tr:nth-child(even) { background: var(--grey-100); }
 tbody th { padding-left: 1.5rem; }
 
 .badge {
